@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EPC Tecniclima - Instalación, mantenimiento y reparación de aires acondicionados y ductos en Santo Domingo.">
+  <title>EPC Tecniclima</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --color-principal: #0a4fa1;
+      --color-secundario: #083a78;
+      --color-fondo: #f4f7fa;
+      --color-texto: #333;
+      --tam-h1: 2.2rem;
+      --tam-h2: 1.6rem;
+      --tam-p: 1rem;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--color-fondo);
+      color: var(--color-texto);
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    a.skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--color-principal);
+      color: #fff;
+      padding: 8px;
+      z-index: 100;
+      transition: top 0.3s;
+    }
+    a.skip-link:focus { top: 0; }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 15px 20px;
+      background: #fff;
+      border-bottom: 2px solid #ddd;
+      gap: 15px;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+
+    header img {
+      width: 120px;
+      height: auto;
+      animation: aparecer 1.2s ease, rebote 1.5s ease;
+    }
+
+    header h1 {
+      font-size: var(--tam-h1);
+      color: var(--color-principal);
+      margin: 0;
+    }
+
+    @keyframes aparecer {
+      from {opacity: 0; transform: scale(0.8);}
+      to {opacity: 1; transform: scale(1);}
+    }
+    @keyframes rebote {
+      0%, 100% {transform: translateY(0);}
+      50% {transform: translateY(-10px);}
+    }
+
+    @media (max-width: 767px) {
+      header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    }
+
+    h2 {
+      font-size: var(--tam-h2);
+      margin-top: 25px;
+      color: var(--color-principal);
+      text-align: center;
+    }
+    p {
+      font-size: var(--tam-p);
+      max-width: 700px;
+      margin: 0 auto 15px;
+      text-align: center;
+    }
+
+    a.btn, button {
+      color: white;
+      background: var(--color-principal);
+      padding: 10px 16px;
+      border-radius: 5px;
+      text-decoration: none;
+      display: inline-block;
+      margin: 12px 0;
+      transition: background 0.3s ease;
+      cursor: pointer;
+    }
+    a.btn:hover, a.btn:focus, button:hover, button:focus { background: var(--color-secundario); }
+
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin: 20px auto;
+      max-width: 1000px;
+      padding: 0 15px;
+    }
+    .galeria img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      object-fit: cover;
+      height: 200px;
+    }
+    .galeria img:hover { transform: scale(1.05); }
+
+    .servicios {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 15px;
+      padding: 0 15px;
+      max-width: 1000px;
+      margin: 20px auto;
+    }
+    .servicio {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .servicio:hover { transform: translateY(-5px); box-shadow: 0 6px 15px rgba(0,0,0,0.2); }
+    .servicio i {
+      font-size: 32px;
+      color: var(--color-principal);
+      margin-bottom: 10px;
+    }
+    @media (min-width: 768px) { .servicios { grid-template-columns: repeat(3, 1fr); } }
+
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 500px;
+      margin: 20px auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+    label { font-weight: bold; display: block; }
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin: 6px 0 12px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .social-icons { margin-top: 15px; text-align: center; }
+    .social-icons a {
+      color: var(--color-principal);
+      font-size: 28px;
+      margin: 0 8px;
+      transition: color 0.3s ease;
+    }
+    .social-icons a:hover, .social-icons a:focus { color: var(--color-secundario); }
+
+    .contador {
+      font-size: 1.2rem;
+      font-weight: bold;
+      text-align: center;
+      margin: 20px;
+      color: var(--color-secundario);
+    }
+
+    .mapa { max-width: 1000px; margin: 20px auto; padding: 0 15px; }
+    .mapa iframe { width: 100%; height: 350px; border: 0; border-radius: 10px; }
+
+    /* Footer */
+    footer {
+      background: var(--color-principal);
+      color: #fff;
+      padding: 25px 15px;
+      text-align: center;
+      margin-top: 30px;
+    }
+    footer a { color: #fff; text-decoration: underline; transition: color 0.3s; }
+    footer a:hover { color: var(--color-secundario); }
+    footer .social-icons a { color: #fff; margin: 0 8px; font-size: 28px; }
+    footer .social-icons a:hover { color: var(--color-secundario); }
+  </style>
+</head>
+<body>
+
+  <a href="#contenido" class="skip-link">Saltar al contenido</a>
+
+  <header>
+    <img src="Logo.jpeg" alt="Logo de EPC Tecniclima">
+    <h1>EPC Tecniclima</h1>
+  </header>
+
+  <main id="contenido">
+    <p><em>Aires acondicionados y ductos: diseño, instalación y servicio.</em></p>
+
+    <h2>Galería de trabajos</h2>
+    <div class="galeria">
+      <img src="epc-carro.jpg" alt="Vehículo de servicio de EPC Tecniclima">
+      <img src="ductos.jpg" alt="Instalación profesional de ductos de aire acondicionado">
+      <img src="tarjetas.jpg" alt="Reparación de tarjeta electrónica de aire acondicionado">
+      <img src="yo.jpg" alt="Técnico realizando mantenimiento de aire acondicionado">
+    </div>
+
+    <h2>Nuestros Servicios</h2>
+    <div class="servicios">
+      <div class="servicio">
+        <i class="fas fa-snowflake"></i>
+        <h3>Instalación</h3>
+        <p>Instalación profesional de aires acondicionados y ductos.</p>
+      </div>
+      <div class="servicio">
+        <i class="fas fa-tools"></i>
+        <h3>Mantenimiento</h3>
+        <p>Limpieza y optimización para un rendimiento eficiente.</p>
+      </div>
+      <div class="servicio">
+        <i class="fas fa-wrench"></i>
+        <h3>Reparación</h3>
+        <p>Soluciones rápidas y confiables a fallas técnicas.</p>
+      </div>
+    </div>
+
+    <div class="contador" id="contador">Hemos servido a +0 clientes felices este mes.</div>
+
+    <h2>Sobre nosotros</h2>
+    <p>Somos expertos en instalación, mantenimiento y reparación de aires acondicionados y ductos en Santo Domingo. Te ofrecemos soluciones rápidas, eficientes y confiables para tu hogar o negocio.</p>
+
+    <div style="text-align: center;">
+      <a class="btn" href="https://wa.me/18094354224" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+    </div>
+
+    <div class="social-icons">
+      <a href="https://www.facebook.com/TuPaginaDeNegocio" target="_blank" rel="noopener" title="Contáctanos en Facebook">
+        <i class="fab fa-facebook"></i>
+      </a>
+    </div>
+
+    <h2>Reserva o Contacto</h2>
+    <form action="mailto:contacto@epctecniclima.com" method="post" enctype="text/plain">
+      <label for="nombre">Nombre:</label>
+      <input id="nombre" type="text" name="Nombre" required>
+
+      <label for="email">Email:</label>
+      <input id="email" type="email" name="Email" required>
+
+      <label for="mensaje">Mensaje:</label>
+      <textarea id="mensaje" name="Mensaje" rows="4" required></textarea>
+
+      <button type="submit">Enviar</button>
+    </form>
+
+    <h2>Encuéntranos</h2>
+    <div class="mapa">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.3448371881943!2d-69.9312!3d18.4663!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8eaf89a5b05b3c6f%3A0x4b1a4d9d739a!2sSanto%20Domingo%2C%20Rep%C3%BAblica%20Dominicana!5e0!3m2!1ses!2sdo!4v1694012345678"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </main>
+
+  <footer>
+    <h3>Contáctanos</h3>
+    <p>Teléfono: <a href="tel:+18094354224">+1 809-435-4224</a></p>
+    <p>WhatsApp: <a href="https://wa.me/18094354224" target="_blank" rel="noopener">Escríbenos</a></p>
+    <p>Email: <a href="mailto:contacto@epctecniclima.com">contacto@epctecniclima.com</a></p>
+    <div class="social-icons">
+      <a href="https://www.facebook.com/TuPaginaDeNegocio" target="_blank" rel="noopener" title="Facebook">
+        <i class="fab fa-facebook"></i>
+      </a>
+      <a href="https://www.instagram.com/TuPaginaDeNegocio" target="_blank" rel="noopener" title="Instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+    </div>
+    <p style="margin-top: 15px; font-size: 0.9rem;">&copy; 2025 EPC Tecniclima. Todos los derechos reservados.</p>
+  </footer>
+
+<script>
+  let clientes = 0;
+  const contador = document.getElementById("contador");
+  const intervalo = setInterval(() => {
+    clientes += 5;
+    if (clientes >= 250) {
+      clientes = 250; 
+      clearInterval(intervalo);
+    }
+    contador.textContent = `Hemos servido a +${clientes} clientes felices este mes.`;
+  }, 100);
+</script>
+
+
+
+</body>
+</html>
